@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Student</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f1f5f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .form-card { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 400px; }
+        h2 { color: #1e293b; text-align: center; margin-bottom: 25px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #64748b; }
+        input { width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px; box-sizing: border-box; }
+        .submit-btn { width: 100%; background: #3b82f6; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; margin-top: 10px; }
+        .submit-btn:hover { background: #2563eb; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #64748b; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h2><i class="fas fa-user-plus" style="color:#3b82f6;"></i> Add Student</h2>
+        <form action="/teacher/add_student/step1" method="POST">
+            <div class="input-group"><label>Roll No</label><input type="text" name="roll_no" required></div>
+            <div class="input-group"><label>Full Name</label><input type="text" name="name"  required></div>
+            <div class="input-group"><label>Date of Birth</label><input type="date" name="dob" required></div>
+            <div class="input-group"><label>Attendance %</label><input type="number" name="attendance" step="0.1" required></div>
+            <div class="input-group"><label>Overall Average %</label><input type="number" name="overall_avg" step="0.1" required></div>
+            <button type="submit" class="submit-btn">Save Record</button>
+            <a href="/teacher/dashboard" class="back-link" style="border: 1px solid black; padding: 10px; border-radius: 8px; text-decoration: none; color: black;">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
+

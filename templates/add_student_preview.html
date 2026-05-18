@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Portal | Registration Preview</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0f203b; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; color: white;}
+        .card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); padding: 40px; border-radius: 20px; width: 600px; border: 1px solid rgba(255,255,255,0.2); }
+        h2 { border-bottom: 2px solid #1a73e8; padding-bottom: 10px; margin-bottom: 25px; text-align: center;}
+        
+        .section-header { color: #4facfe; font-size: 16px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;}
+        
+        .preview-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .label { color: rgba(255,255,255,0.6); font-size: 14px; flex: 1;}
+        .value { color: white; font-weight: bold; font-size: 15px; flex: 2; text-align: right;}
+
+        .subject-table { width: 100%; border-collapse: collapse; margin-top: 10px;}
+        .subject-table th, .subject-table td { text-align: left; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.1);}
+        .subject-table th { color: rgba(255,255,255,0.6); font-size: 13px;}
+
+        .button-group { display: flex; justify-content: space-between; gap: 15px; margin-top: 40px; }
+        .btn-edit { width: 35%; padding: 13px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; cursor: pointer; font-weight: bold; text-align: center; text-decoration: none;}
+        .btn-submit { width: 60%; padding: 13px; background: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .btn-edit:hover { background: rgba(255,255,255,0.2); }
+        .btn-submit:hover { background: #218838; box-shadow: 0 0 15px rgba(40, 167, 69, 0.4); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2><i class="fas fa-check-circle"></i> Registration Preview</h2>
+        
+        <div class="section-header">Basic Details</div>
+        <div class="preview-row"><span class="label">Roll Number:</span><span class="value">{{ data.roll_no }}</span></div>
+        <div class="preview-row"><span class="label">Full Name:</span><span class="value">{{ data.name }}</span></div>
+        <div class="preview-row"><span class="label">Date of Birth:</span><span class="value">{{ data.dob }}</span></div>
+        <div class="preview-row"><span class="label">Attendance:</span><span class="value">{{ data.attendance }}%</span></div>
+        <div class="preview-row"><span class="label">Overall Avg Score:</span><span class="value">{{ data.overall_avg }}</span></div>
+
+        <div class="section-header">Academic Details</div>
+        <div class="preview-row"><span class="label">Gender:</span><span class="value">{{ data.gender }}</span></div>
+        <div class="preview-row"><span class="label">Department:</span><span class="value">{{ data.department }}</span></div>
+        <div class="preview-row"><span class="label">Parental Edu:</span><span class="value">{{ data.parental_education or 'N/A' }}</span></div>
+
+        <div class="section-header">Subject Breakdown</div>
+        <table class="subject-table">
+            <thead><tr><th>Subject</th><th>Score</th></tr></thead>
+            <tbody>
+                {% if data.subject_1_name %}
+                    <tr><td>{{ data.subject_1_name }}</td><td>{{ data.score_1 }}</td></tr>
+                {% endif %}
+                {% if data.subject_2_name %}
+                    <tr><td>{{ data.subject_2_name }}</td><td>{{ data.score_2 }}</td></tr>
+                {% endif %}
+                {% if not data.subject_1_name and not data.subject_2_name %}
+                    <tr><td colspan="2" style="text-align: center; color: #ccc;">No subjects added</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <form action="/teacher/add_student/preview" method="POST">
+            <div class="button-group">
+                <button type="submit" name="action" value="Edit" class="btn-edit"><i class="fas fa-edit"></i> Edit Details</button>
+                <button type="submit" name="action" value="Final Submit" class="btn-submit">Final Submit & Save Record <i class="fas fa-save"></i></button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

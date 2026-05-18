@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Academic Portal | Login</title>
+    <style>
+        /* --- Yahan changes kiye gaye hain --- */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            /* Login page ke liye professional background image */
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card { 
+            background: rgba(255, 255, 255, 0.9); /* Thoda transparent white */
+            backdrop-filter: blur(10px); /* Glass effect */
+            padding: 30px; 
+            border-radius: 15px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4); 
+            width: 350px; 
+            text-align: center;
+        }
+        /* ------------------------------------- */
+
+        .tabs { display: flex; margin-bottom: 20px; border-bottom: 2px solid #ddd; }
+        .tab-btn { flex: 1; padding: 12px; cursor: pointer; border: none; background: none; font-weight: bold; color: #666; transition: 0.3s; }
+        .tab-btn.active { color: #1a73e8; border-bottom: 2px solid #1a73e8; }
+        
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        input:focus { border-color: #1a73e8; outline: none; }
+
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 6px; color: white; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; margin-top: 10px; }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        
+        .std-bg { background: #34a853; } /* Green for Student */
+        .tch-bg { background: #1a73e8; } /* Blue for Teacher */
+        
+        .flash-msg { color: #d93025; background: #f8d7da; padding: 10px; border-radius: 5px; text-align: center; font-size: 13px; margin-bottom: 15px; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="tabs">
+            <button class="tab-btn active" id="sTab" onclick="toggle('student')">Student Portal</button>
+            <button class="tab-btn" id="tTab" onclick="toggle('teacher')">Teacher Portal</button>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="flash-msg">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        
+        <form id="studentForm" action="/student_login" method="POST">
+            <input type="text" name="name" placeholder="Enter Your Full Name" required>
+            <label style="font-size: 12px; color: #666; margin-left: 2px; display: block; text-align: left;">Select Date of Birth:</label>
+            <input type="date" name="dob" required>
+            <button type="submit" class="btn std-bg">View My Performance</button>
+        </form>
+
+        <form id="teacherForm" action="/login" method="POST" style="display:none;">
+            <input type="text" name="username" placeholder="Teacher ID / Username" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <button type="submit" class="btn tch-bg">Teacher Login</button>
+        </form>
+    </div>
+
+    <script>
+        function toggle(type) {
+            const isStudent = (type === 'student');
+            document.getElementById('studentForm').style.display = isStudent ? 'block' : 'none';
+            document.getElementById('teacherForm').style.display = isStudent ? 'none' : 'block';
+            document.getElementById('sTab').classList.toggle('active', isStudent);
+            document.getElementById('tTab').classList.toggle('active', !isStudent);
+        }
+    </script>
+</body>
+</html>

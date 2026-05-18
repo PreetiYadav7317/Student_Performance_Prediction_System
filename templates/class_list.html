@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher | Class List</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; margin: 0; display: flex; }
+        .sidebar { width: 250px; background: #2c3e50; color: white; min-height: 100vh; padding: 20px; }
+        .sidebar a { color: white; text-decoration: none; display: block; padding: 10px; margin: 5px 0; border-radius: 5px; }
+        .sidebar a:hover { background: #34495e; }
+        
+        .content { flex: 1; padding: 30px; }
+        .table-container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #1a73e8; color: white; }
+        
+        .search-bar { width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        
+        /* Status Badges */
+        .badge { padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: bold; }
+        .good { background: #d4edda; color: #155724; }
+        .risk { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Teacher Panel</h2>
+        <a href="/teacher/dashboard">🏠 Dashboard</a>
+        <a href="/teacher/class_list" style="background:#3498db">📅 Class List</a>
+        <a href="/teacher/upload_view">📤 Upload Data</a>
+        <a href="/logout" style="margin-top: 50px; background:#c0392b">Logout</a>
+    </div>
+
+    <div class="content">
+        <h1>Student Academic Records</h1>
+        <div class="table-container">
+            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search student by name..." class="search-bar">
+            
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Attendance</th>
+                        <th>Marks</th>
+                        <th>Prediction</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.roll_no }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.attendance }}%</td>
+                        <td>{{ student.marks }}</td>
+                        <td>
+                            {% if student.marks > 50 %}
+                            <span class="badge good">Low Risk (Pass)</span>
+                            {% else %}
+                            <span class="badge risk">High Risk (Fail)</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function filterTable() {
+            let input = document.getElementById("searchInput").value.toUpperCase();
+            let table = document.getElementById("studentTable");
+            let tr = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < tr.length; i++) {
+                let nameTd = tr[i].getElementsByTagName("td")[1];
+                if (nameTd) {
+                    let txtValue = nameTd.textContent || nameTd.innerText;
+                    tr[i].style.display = txtValue.toUpperCase().indexOf(input) > -1 ? "" : "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Portal | Add Student - Step 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* [Re-use styles from Step 1 for consistency] */
+        body { font-family: 'Segoe UI', sans-serif; background: #0f203b; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); padding: 40px; border-radius: 20px; width: 500px; color: white; border: 1px solid rgba(255,255,255,0.2); }
+        h2 { border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 20px;}
+        .input-group { margin-bottom: 12px; }
+        label { font-size: 13px; color: rgba(255,255,255,0.7); }
+        input, select { width: 100%; padding: 10px; margin-top: 4px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: white; box-sizing: border-box; outline: none;}
+        
+        select option { background: #0f203b; color: white; } /* Styling dropdown options */
+
+        .subject-row { display: flex; gap: 10px; margin-bottom: 8px; }
+        .subject-row input[name*="_name"] { flex: 2; }
+        .subject-row input[name*="score_"] { flex: 1; }
+
+        .button-group { display: flex; justify-content: space-between; gap: 15px; margin-top: 30px; }
+        .btn-back { width: 40%; padding: 12px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .btn-preview { width: 55%; padding: 12px; background: #1a73e8; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .btn-back:hover { background: rgba(255,255,255,0.2); }
+        .btn-preview:hover { background: #1557b0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2><i class="fas fa-file-invoice"></i> Add Student - Step 2/3</h2>
+        <form action="/teacher/add_student/step2" method="POST">
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="input-group">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="" disabled>Select</option>
+                        <option value="Male" {% if data.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if data.get('gender') == 'Female' %}selected{% endif %}>Female</option>
+                        <option value="Other" {% if data.get('gender') == 'Other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Department</label>
+                    <input type="text" name="department" placeholder="e.g., Computer Sc" value="{{ data.get('department', '') }}" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Parental Education Level</label>
+                <input type="text" name="parental_education" placeholder="e.g., High School" value="{{ data.get('parental_education', '') }}">
+            </div>
+
+            <h4 style="margin-top: 20px; color: #4facfe;">Subject Details</h4>
+            <div class="subject-section">
+                <label>Subject Name | Score (e.g., Math | 85)</label>
+                
+                <div class="subject-row">
+                    <input type="text" name="subject_1_name" placeholder="Subject 1 Name" value="{{ data.get('subject_1_name', '') }}">
+                    <input type="number" name="score_1" placeholder="Score 1" value="{{ data.get('score_1', '') }}">
+                </div>
+                
+                <div class="subject-row">
+                    <input type="text" name="subject_2_name" placeholder="Subject 2 Name" value="{{ data.get('subject_2_name', '') }}">
+                    <input type="number" name="score_2" placeholder="Score 2" value="{{ data.get('score_2', '') }}">
+                </div>
+                </div>
+
+            <div class="button-group">
+                <button type="submit" name="action" value="Back" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Step 1</button>
+                <button type="submit" name="action" value="Preview" class="btn-preview">Preview & Finalize <i class="fas fa-eye"></i></button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
